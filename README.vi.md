@@ -49,7 +49,7 @@ module "db" {
 
   plan                  = "standard"        # starter | standard | performance | enterprise
   region                = "hcm-vng"         # hn | hcm-vng | hcm-ttepz
-  mariadb_version       = "11.4"            # 11.4 | 10.11
+  mariadb_version       = "11.4"            # 11.4 | 11.8 | 10.11
   ha                    = "primary-replica" # single | primary-replica | cluster3
   backup_retention_days = 30                # 7 | 14 | 30
   extra_storage_gb      = 200
@@ -64,10 +64,9 @@ module "db" {
 
 ### MariaDB 11.8 LTS
 
-vDB MariaDB cung cấp 11.8 LTS, 11.4 LTS và 10.11 LTS; MariaDB Vector cần 11.8. Hiện form
-đặt hàng chỉ có mã tuỳ chọn cho 11.4 và 10.11, nên module chỉ nhận hai giá trị này. Với
-**11.8**, hãy đặt trong cổng khách hàng hoặc liên hệ bộ phận hỗ trợ — module không tự
-đặt ra mã tuỳ chọn.
+vDB MariaDB cung cấp 11.8 LTS, 11.4 LTS và 10.11 LTS; MariaDB Vector cần 11.8. Bản 11.8 LTS
+đã chọn được trong form đặt hàng và API: đặt `mariadb_version = "11.8"` (mã tuỳ chọn trong
+[`catalog.tf`](modules/vdb-mariadb/catalog.tf)).
 
 ## Biến đầu vào
 
@@ -75,7 +74,7 @@ vDB MariaDB cung cấp 11.8 LTS, 11.4 LTS và 10.11 LTS; MariaDB Vector cần 11
 |---|---|---|---|
 | `plan` | string | — | `starter`, `standard`, `performance`, `enterprise` |
 | `region` | string | `hn` | `hn` (Hà Nội), `hcm-vng` (TP. HCM – VNG), `hcm-ttepz` (TP. HCM – Tân Thuận) |
-| `mariadb_version` | string | `11.4` | `11.4`, `10.11` |
+| `mariadb_version` | string | `11.4` | `11.4`, `11.8`, `10.11` |
 | `ha` | string | `single` | `single`, `primary-replica`, `cluster3` |
 | `backup_retention_days` | number | `7` | `7` (đã gồm), `14`, `30` |
 | `extra_storage_gb` | number | `0` | dung lượng NVMe thêm (GB) |

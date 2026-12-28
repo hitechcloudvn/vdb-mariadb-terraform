@@ -165,12 +165,36 @@ run "rejects_unknown_plan" {
   expect_failures = [var.plan]
 }
 
-run "rejects_version_without_order_id" {
+run "version_11_8_every_plan" {
+  command = plan
+
+  variables {
+    plan            = "enterprise"
+    mariadb_version = "11.8"
+  }
+
+  assert {
+    condition     = hitechcloud_service.this.custom["5967"] == "41350"
+    error_message = "enterprise 11.8 must map to option 41350 in category 5967"
+  }
+
+  assert {
+    condition = (
+      local.catalog.starter.options.version.items["11.8"] == "41347" &&
+      local.catalog.standard.options.version.items["11.8"] == "41348" &&
+      local.catalog.performance.options.version.items["11.8"] == "41349" &&
+      local.catalog.enterprise.options.version.items["11.8"] == "41350"
+    )
+    error_message = "11.8 option ids per plan are wrong"
+  }
+}
+
+run "rejects_unknown_version" {
   command = plan
 
   variables {
     plan            = "starter"
-    mariadb_version = "11.8"
+    mariadb_version = "10.6"
   }
 
   expect_failures = [var.mariadb_version]

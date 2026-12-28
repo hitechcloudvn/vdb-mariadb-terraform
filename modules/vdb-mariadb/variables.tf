@@ -20,13 +20,13 @@ variable "region" {
 }
 
 variable "mariadb_version" {
-  description = "MariaDB version on the order form: 11.4 or 10.11. vDB also offers 11.8 LTS, but the order form has no option id for it yet: choose 11.8 in the customer portal or ask support."
+  description = "MariaDB version on the order form: 11.4 (default), 11.8 or 10.11 (all LTS). MariaDB Vector needs 11.8."
   type        = string
   default     = "11.4"
 
   validation {
-    condition     = contains(["11.4", "10.11"], var.mariadb_version)
-    error_message = "mariadb_version must be 11.4 or 10.11. For 11.8 LTS order in the customer portal (https://my.hitechcloud.vn) or ask support."
+    condition     = contains(["11.4", "11.8", "10.11"], var.mariadb_version)
+    error_message = "mariadb_version must be 11.4, 11.8 or 10.11."
   }
 }
 

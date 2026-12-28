@@ -48,7 +48,7 @@ module "db" {
 
   plan                  = "standard"        # starter | standard | performance | enterprise
   region                = "hcm-vng"         # hn | hcm-vng | hcm-ttepz
-  mariadb_version       = "11.4"            # 11.4 | 10.11
+  mariadb_version       = "11.4"            # 11.4 | 11.8 | 10.11
   ha                    = "primary-replica" # single | primary-replica | cluster3
   backup_retention_days = 30                # 7 | 14 | 30
   extra_storage_gb      = 200
@@ -63,10 +63,9 @@ module "db" {
 
 ### MariaDB 11.8 LTS
 
-vDB MariaDB offers 11.8 LTS, 11.4 LTS and 10.11 LTS; MariaDB Vector needs 11.8. The order
-form currently has option ids only for 11.4 and 10.11, so this module accepts those two.
-For **11.8**, order in the customer portal or ask support — the module does not invent an
-option id.
+vDB MariaDB offers 11.8 LTS, 11.4 LTS and 10.11 LTS; MariaDB Vector needs 11.8. 11.8 LTS
+is selectable in the order form and API: set `mariadb_version = "11.8"` (option ids in
+[`catalog.tf`](modules/vdb-mariadb/catalog.tf)).
 
 ## Inputs
 
@@ -74,7 +73,7 @@ option id.
 |---|---|---|---|
 | `plan` | string | — | `starter`, `standard`, `performance`, `enterprise` |
 | `region` | string | `hn` | `hn` (Hà Nội), `hcm-vng` (TP. HCM – VNG), `hcm-ttepz` (TP. HCM – Tân Thuận) |
-| `mariadb_version` | string | `11.4` | `11.4`, `10.11` |
+| `mariadb_version` | string | `11.4` | `11.4`, `11.8`, `10.11` |
 | `ha` | string | `single` | `single`, `primary-replica`, `cluster3` |
 | `backup_retention_days` | number | `7` | `7` (included), `14`, `30` |
 | `extra_storage_gb` | number | `0` | extra NVMe GB |

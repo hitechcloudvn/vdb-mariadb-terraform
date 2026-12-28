@@ -14,7 +14,7 @@ locals {
       free_backup_gb = 5
       options = {
         region          = { category = "5948", items = { hn = "28577", "hcm-vng" = "28578", "hcm-ttepz" = "29220" } }
-        version         = { category = "5949", items = { "11.4" = "28579", "10.11" = "28580" } }
+        version         = { category = "5949", items = { "11.4" = "28579", "11.8" = "41347", "10.11" = "28580" } }
         ha              = { category = "5950", items = { single = "28581", "primary-replica" = "28582", cluster3 = "28583" } }
         backup          = { category = "5951", items = { "7" = "28584", "14" = "28585", "30" = "28586" } }
         extra_storage   = { category = "5952", items = { qty = "28587" } }
@@ -34,7 +34,7 @@ locals {
       free_backup_gb = 100
       options = {
         region          = { category = "5954", items = { hn = "28590", "hcm-vng" = "28591", "hcm-ttepz" = "29221" } }
-        version         = { category = "5955", items = { "11.4" = "28592", "10.11" = "28593" } }
+        version         = { category = "5955", items = { "11.4" = "28592", "11.8" = "41348", "10.11" = "28593" } }
         ha              = { category = "5956", items = { single = "28594", "primary-replica" = "28595", cluster3 = "28596" } }
         backup          = { category = "5957", items = { "7" = "28597", "14" = "28598", "30" = "28599" } }
         extra_storage   = { category = "5958", items = { qty = "28600" } }
@@ -54,7 +54,7 @@ locals {
       free_backup_gb = 100
       options = {
         region          = { category = "5960", items = { hn = "28603", "hcm-vng" = "28604", "hcm-ttepz" = "29222" } }
-        version         = { category = "5961", items = { "11.4" = "28605", "10.11" = "28606" } }
+        version         = { category = "5961", items = { "11.4" = "28605", "11.8" = "41349", "10.11" = "28606" } }
         ha              = { category = "5962", items = { single = "28607", "primary-replica" = "28608", cluster3 = "28609" } }
         backup          = { category = "5963", items = { "7" = "28610", "14" = "28611", "30" = "28612" } }
         extra_storage   = { category = "5964", items = { qty = "28613" } }
@@ -74,7 +74,7 @@ locals {
       free_backup_gb = 150
       options = {
         region          = { category = "5966", items = { hn = "28616", "hcm-vng" = "28617", "hcm-ttepz" = "29223" } }
-        version         = { category = "5967", items = { "11.4" = "28618", "10.11" = "28619" } }
+        version         = { category = "5967", items = { "11.4" = "28618", "11.8" = "41350", "10.11" = "28619" } }
         ha              = { category = "5968", items = { single = "28620", "primary-replica" = "28621", cluster3 = "28622" } }
         backup          = { category = "5969", items = { "7" = "28623", "14" = "28624", "30" = "28625" } }
         extra_storage   = { category = "5970", items = { qty = "28626" } }
