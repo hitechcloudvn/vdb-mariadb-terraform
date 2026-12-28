@@ -1,0 +1,23 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package module
+        run: |
+          name="vdb-mariadb-terraform-${GITHUB_REF_NAME}"
+          git archive --format=tar.gz --prefix="${name}/" -o "${name}.tar.gz" "$GITHUB_REF_NAME" modules examples scripts README.md README.vi.md LICENSE NOTICE CHANGELOG.md
+          sha256sum "${name}.tar.gz" > SHA256SUMS
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" vdb-mariadb-terraform-*.tar.gz SHA256SUMS --title "$GITHUB_REF_NAME" --generate-notes
