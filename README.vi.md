@@ -1,17 +1,22 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Module Terraform cho vDB MariaDB: Đặt và quản lý dịch vụ vDB MariaDB bằng biến có tên, không phải nhớ mã tuỳ chọn"></p>
 
-# vdb-mariadb-terraform
+# Module Terraform cho vDB MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml)
+[English](README.md) · **Tiếng Việt**
 
-> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB
-> Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+Module Terraform cho đội ngũ quản lý hạ tầng bằng mã và dùng HiTechCloud vDB MariaDB. Bạn viết `plan = "standard"` hoặc `ha = "primary-replica"`, module gửi đúng mã sản phẩm và mã tuỳ chọn qua [provider HiTechCloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud). **Với `ote = false`, module tạo đơn hàng thật và có tính phí.** Cả hai ví dụ mặc định dùng sandbox OTE, nơi đơn hàng chỉ là giả lập.
 
-Module Terraform đặt mua **HiTechCloud vDB MariaDB** (MariaDB được quản lý) bằng các biến
-có kiểu và được kiểm tra, thay vì phải nhớ mã tuỳ chọn thô. Module bọc resource chung
-`hitechcloud_service` của [provider HiTechCloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud)
-và ánh xạ `plan`, `region`, `ha`, ... sang mã sản phẩm và mã tuỳ chọn trên form đặt hàng
-của từng gói.
+> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/vdb-mariadb-terraform-vi.pptx), [PDF](docs/presentation/vdb-mariadb-terraform-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Bạn đặt được những gì: Biến có kiểm tra; Bốn gói; Sandbox trước; HA, sao lưu, replica; Truy cập riêng; Đầu ra hữu ích"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Viết biến → terraform plan → terraform apply → Tạo dịch vụ → Kết nối"></p>
+
+## Tính phí
 
 > [!WARNING]
 > **Tính phí.** Với API production, module này tạo **đơn hàng thật, có tính phí**. Cả hai
@@ -23,7 +28,7 @@ của từng gói.
 ## Bắt đầu nhanh
 
 1. Cài provider (provider **không** có trên registry.terraform.io) từ bản phát hành GitHub
-   vào filesystem mirror cục bộ — script kiểm tra checksum SHA256:
+   vào filesystem mirror cục bộ. Script kiểm tra checksum SHA256:
 
    ```sh
    git clone https://github.com/hitechcloudvn/vdb-mariadb-terraform && cd vdb-mariadb-terraform
@@ -121,6 +126,8 @@ gửi dạng số; `allow_ips` nối bằng dấu phẩy; `db_name` dạng văn 
 
 ## Kiểm thử
 
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml)
+
 `terraform test` chạy với **provider giả lập** (`mock_provider "hitechcloud"`) và kiểm tra
 mã sản phẩm cùng toàn bộ map `custom` cho nhiều tổ hợp, cùng các quy tắc kiểm tra biến.
 Không gọi API, không cần thông tin đăng nhập.
@@ -132,4 +139,8 @@ cd modules/vdb-mariadb && terraform init -backend=false && terraform test
 
 ## Giấy phép
 
-Apache-2.0 — xem [LICENSE](LICENSE).
+Apache-2.0, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Thông báo pháp lý](NOTICE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
