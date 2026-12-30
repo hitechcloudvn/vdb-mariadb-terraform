@@ -1,16 +1,22 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Terraform module for vDB MariaDB: Order and manage a vDB MariaDB service with named variables instead of raw option ids"></p>
 
-# vdb-mariadb-terraform
+# Terraform module for vDB MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml)
+**English** · [Tiếng Việt](README.vi.md)
 
-> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the
-> MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+A Terraform module for teams who keep their infrastructure in code and use HiTechCloud vDB MariaDB. You write `plan = "standard"` or `ha = "primary-replica"`, and the module sends the right product and option ids through the [HiTechCloud provider](https://github.com/hitechcloudvn/terraform-provider-hitechcloud). **With `ote = false` it places a real, billable order.** Both examples use the OTE sandbox by default, where orders are simulated.
 
-Terraform module that orders **HiTechCloud vDB MariaDB** (managed MariaDB) with typed,
-validated variables instead of raw option ids. It wraps the generic `hitechcloud_service`
-resource of the [HiTechCloud provider](https://github.com/hitechcloudvn/terraform-provider-hitechcloud)
-and maps `plan`, `region`, `ha`, ... to the product id and order-form option ids of each plan.
+> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/vdb-mariadb-terraform-en.pptx), [PDF](docs/presentation/vdb-mariadb-terraform-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What you can set: Checked variables; Four plans; Sandbox first; HA, backup, replicas; Private access; Useful outputs"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Write variables → terraform plan → terraform apply → Service created → Connect"></p>
+
+## Billing
 
 > [!WARNING]
 > **Billing.** With the production API this module places a **real, billable order**.
@@ -22,7 +28,7 @@ and maps `plan`, `region`, `ha`, ... to the product id and order-form option ids
 ## Quick start
 
 1. Install the provider (it is **not** on registry.terraform.io) from its GitHub release
-   into the local filesystem mirror — the script verifies the SHA256 checksum:
+   into the local filesystem mirror. The script verifies the SHA256 checksum:
 
    ```sh
    git clone https://github.com/hitechcloudvn/vdb-mariadb-terraform && cd vdb-mariadb-terraform
@@ -119,6 +125,8 @@ result with an OTE order before going to production.
 
 ## Tests
 
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-terraform/actions/workflows/ci.yml)
+
 `terraform test` runs against a **mocked provider** (`mock_provider "hitechcloud"`) and
 asserts the product id and the full `custom` map for several combinations, plus the
 validation rules. No API calls, no credentials.
@@ -130,4 +138,8 @@ cd modules/vdb-mariadb && terraform init -backend=false && terraform test
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Notices](NOTICE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
